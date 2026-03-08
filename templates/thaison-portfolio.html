@@ -1,0 +1,1383 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="{% static 'images/icon.ico' %}">
+<title>Ha Thai Son | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #f8f5f0;
+    --ink: #1a1814;
+    --muted: #8a8070;
+    --accent: #c8a97a;
+    --border: #e8e0d4;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ====== LAYOUT ====== */
+  .wrapper {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ====== PROFILE (LEFT) ====== */
+  .profile {
+    width: 38%;
+    padding: 70px 48px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    background: var(--cream);
+    overflow-y: auto;
+  }
+
+  /* Avatar */
+  .avatar-wrap {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 28px;
+    border: 3px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+    background: var(--border);
+  }
+
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Fallback SVG avatar */
+  .avatar-svg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #d4c5b0 0%, #b8a898 100%);
+  }
+
+  .profile h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.1rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+  }
+
+  .profile .role {
+    margin-top: 10px;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .divider {
+    width: 50px;
+    height: 2px;
+    background: var(--accent);
+    margin: 10px 0;
+    border-radius: 2px;
+  }
+
+  .profile .bio {
+    color: var(--muted);
+    font-size: 0.93rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* Social links */
+  .social-links {
+    margin-top: auto;
+    padding-top: 40px;
+    display: block;
+
+  }
+
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    transition: color 0.2s ease;
+    width: fit-content;
+    margin-right: 20px;
+  }
+
+  .social-links a:hover {
+    color: var(--ink);
+  }
+
+  .social-links a span.icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+  }
+
+  .social-links a:hover span.icon {
+    opacity: 1;
+  }
+
+  /* ====== PROJECTS (RIGHT) ====== */
+  .projects {
+    margin-left: 38%;
+    width: 62%;
+    padding: 70px 64px;
+  }
+
+  .section-label {
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .project {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .project:first-of-type {
+    border-top: 1px solid var(--border);
+  }
+
+  .project-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .project-info {
+    flex: 1;
+  }
+
+  .project h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .project h3 a {
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s ease;
+  }
+
+  .project:hover h3 a {
+    color: var(--accent);
+  }
+
+  .project p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .project-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: rgba(200, 169, 122, 0.12);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    border: 1px solid rgba(200, 169, 122, 0.2);
+  }
+
+  .arrow {
+    display: inline-block;
+    margin-left: 6px;
+    transition: transform 0.2s ease;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  .project:hover .arrow {
+    transform: translate(3px, -3px);
+    
+  }
+
+  .project:hover {
+    cursor: pointer;
+  }
+
+
+  /* ====== FOOTER NOTE ====== */
+  .footer-note {
+    margin-top: 60px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 860px) {
+    .wrapper {
+      flex-direction: column;
+    }
+
+    .profile {
+      position: relative;
+      width: 100%;
+      height: auto;
+      padding: 48px 32px;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .social-links {
+      padding-top: 32px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .projects {
+      margin-left: 0;
+      width: 100%;
+      padding: 48px 32px;
+    }
+    
+  }
+
+  /* ====== ANIMATION ====== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .profile,
+  .project {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .project:nth-child(1) { animation-delay: 0.05s; }
+  .project:nth-child(2) { animation-delay: 0.12s; }
+  .project:nth-child(3) { animation-delay: 0.19s; }
+  .project:nth-child(4) { animation-delay: 0.26s; }
+
+  /* Modal styles */
+.modal {
+  display: none;              /* ẩn mặc định */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.65);   /* nền tối mờ */
+  backdrop-filter: blur(4px);           /* hiệu ứng mờ đẹp (hỗ trợ tốt 2026) */
+}
+
+.modal-content {
+  background: var(--cream);
+  margin: 8% auto;
+  padding: 32px;
+  border: 1px solid var(--border);
+  width: 80%;
+  max-width: 720px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  position: relative;
+  animation: fadeIn 0.24s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.close-modal {
+  position: absolute;
+  right: 24px;
+  top: 16px;
+  color: var(--muted);
+  font-size: 2.2rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 92%;
+    margin: 10% auto;
+    padding: 24px;
+  }
+}
+
+ul {
+  list-style-type: none; /* bỏ dấu chấm */
+  padding-left: 10px;       /* bỏ khoảng cách thụt vào mặc định */
+  margin: 0;             /* tùy chọn: bỏ margin mặc định */
+}
+
+ol {
+  list-style-type: none; /* bỏ dấu chấm */
+  padding-left: 10px;       /* bỏ khoảng cách thụt vào mặc định */
+  margin: 0;             /* tùy chọn: bỏ margin mặc định */
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- LEFT: PROFILE -->
+  <div class="profile">
+
+    <!-- Avatar -->
+    <div class="avatar-wrap">
+      <!-- Thay src="#" bằng đường dẫn ảnh thật của bạn -->
+      <img
+        src="{% static 'images/hinhanh.png' %}"
+        alt="Nguyễn Văn A"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="avatar-svg" style="display:none;">
+        <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="19" r="10" fill="#8a8070" opacity="0.6"/>
+          <ellipse cx="25" cy="42" rx="18" ry="10" fill="#8a8070" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1>Ha Thai Son</h1>
+    <p class="role">Software Developer · Designer</p>
+    
+    <div class="divider"></div>
+    
+    <p class="bio">
+      I am 21 years old, born in 2005. I am currently studying Information Technology at Saigon University. Originally from Bình Định Province, I now live in Ho Chi Minh City.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="bio">
+      I’m a budding programmer with a passion for learning, and I aspire to grow into a skilled professional in this field.
+    </p>
+
+    <div class="divider"></div>
+    
+    <p class="bio">
+      You can find additional projects I have worked on by visiting my GitHub profile.
+    </p>
+
+
+    
+
+    <div class="social-links">
+      <a href="https://github.com/DoctorFear/">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.165c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </span>
+        GitHub
+
+      <a href="{% static 'pdf/Porfolio.pdf' %}" target="_blank">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6zm2-5h8v1.5H8V15zm0-3h8v1.5H8V12zm0-3h4v1.5H8V9z"/>
+          </svg>
+        </span>
+        Resume
+      </a>
+      </a>
+      <a href="http://www.facebook.com/thson268/">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.333v21.333C0 23.403.597 24 1.325 24h11.495v-9.294H9.691v-3.622h3.129V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.794.143v3.24h-1.918c-1.505 0-1.797.716-1.797 1.767v2.317h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.667V1.333C24 .597 23.403 0 22.675 0z"/>
+          </svg>
+        </span>
+        Facebook
+      </a>
+
+      <a href="https://www.instagram.com/thson2602_/">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.35 3.608 1.325.975.975 1.263 2.242 1.325 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.35 2.633-1.325 3.608-.975.975-2.242 1.263-3.608 1.325-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.35-3.608-1.325-.975-.975-1.263-2.242-1.325-3.608C2.175 15.747 2.163 15.367 2.163 12s.012-3.584.07-4.85c.062-1.366.35-2.633 1.325-3.608.975-.975 2.242-1.263 3.608-1.325C8.416 2.175 8.796 2.163 12 2.163zm0 1.837c-3.17 0-3.548.012-4.795.07-1.042.048-1.61.218-1.985.465-.42.272-.72.635-.992 1.055-.247.375-.417.943-.465 1.985-.058 1.247-.07 1.625-.07 4.795s.012 3.548.07 4.795c.048 1.042.218 1.61.465 1.985.272.42.635.72 1.055.992.375.247.943.417 1.985.465 1.247.058 1.625.07 4.795.07s3.548-.012 4.795-.07c1.042-.048 1.61-.218 1.985-.465.42-.272.72-.635.992-1.055.247-.375.417-.943.465-1.985.058-1.247.07-1.625.07-4.795s-.012-3.548-.07-4.795c-.048-1.042-.218-1.61-.465-1.985-.272-.42-.635-.72-1.055-.992-.375-.247-.943-.417-1.985-.465-1.247-.058-1.625-.07-4.795-.07zm0 3.675a5.325 5.325 0 1 1 0 10.65 5.325 5.325 0 0 1 0-10.65zm0 1.837a3.488 3.488 0 1 0 0 6.975 3.488 3.488 0 0 0 0-6.975zm4.406-2.163a1.248 1.248 0 1 1 0 2.496 1.248 1.248 0 0 1 0-2.496z"/>
+          </svg>
+        </span>
+        Instagram
+      </a>
+
+
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT: PROJECTS -->
+  <div class="projects">
+    <p class="section-label">Documents & Introduction "SmartDoc AI - Intelligent Document Q&A System"</p>
+
+<div class="project" 
+     data-title="RAG (Retrieval-Augmented Generation)" 
+     data-description="
+       <p><strong>Concept:</strong> RAG is an NLP technique that combines information retrieval and language generation. Retrieval finds relevant documents from a database, while Generation uses an LLM to produce natural, coherent, context-aware answers. RAG's key strength is reducing hallucination and ensuring answers are grounded in real data.</p>
+       
+       <p><strong>Architecture:</strong></p>
+       <p>RAG(x) = Generator(x, Retriever(x))</p>
+       <ul>
+         <li>x: Input query</li>
+         <li>Retriever(x): Function that fetches relevant documents</li>
+         <li>Generator: Model that generates answers based on retrieved data</li>
+       </ul>
+       
+       <p><strong>How it works:</strong></p>
+       <ol>
+         <li>User submits a query</li>
+         <li>Retriever searches for relevant text chunks in the database</li>
+         <li>Generator (LLM) receives the query along with the retrieved chunks</li>
+         <li>LLM synthesizes and produces a natural, cited answer</li>
+       </ol>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Reduces hallucination</li>
+         <li>More accurate and reliable answers</li>
+         <li>Expands knowledge without retraining the model</li>
+         <li>Combines the power of search and natural language generation</li>
+       </ul>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>Customer support chatbots: Retrieve from internal docs to answer accurately</li>
+         <li>Academic Q&amp;A systems: Search research repositories and generate answers</li>
+         <li>Enterprise virtual assistants: Combine internal data with LLMs to support staff</li>
+         <li>Legal text analysis: Retrieve relevant clauses and generate plain-language explanations</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>RAG (Retrieval-Augmented Generation) <span class="arrow">↗</span></h3>
+          <p>An NLP technique combining retrieval and natural language generation.</p>
+        </div>
+        <span class="project-tag">NLP / AI</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Embedding & Vector Database" 
+     data-description="
+       <p><strong>Text Embedding:</strong> Text embedding converts text into fixed-dimensional numerical vectors: E : Text → R^d, where d is the vector dimension (commonly 384, 512, 768, etc.).</p>
+       
+       <p><strong>Key characteristics:</strong></p>
+       <ul>
+         <li>Semantically similar texts will have vectors close to each other in d-dimensional space</li>
+         <li>Distance between vectors is typically measured using cosine similarity or Euclidean distance</li>
+         <li>Embeddings allow models to understand meaning rather than relying solely on keywords</li>
+       </ul>
+       
+       <p><strong>FAISS (Facebook AI Similarity Search):</strong> FAISS is an efficient library for similarity search and clustering of dense vectors.</p>
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Fast search across millions of vectors</li>
+         <li>GPU acceleration support for faster processing</li>
+         <li>Memory-efficient indexing for vector storage</li>
+         <li>Supports multiple index types (Flat, IVF, HNSW) suited to different use cases</li>
+       </ul>
+       
+       <p><strong>How it works:</strong></p>
+       <ol>
+         <li>Convert text into vector embeddings using an NLP model</li>
+         <li>Store vectors in a vector database</li>
+         <li>Use FAISS or similar tools to find the nearest vectors for a given query</li>
+         <li>Return semantically relevant texts based on similarity scores</li>
+       </ol>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>Semantic search across large datasets</li>
+         <li>Q&amp;A systems combined with RAG</li>
+         <li>Text classification and clustering</li>
+         <li>Similarity-based content recommendation</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Embedding &amp; Vector Database <span class="arrow">↗</span></h3>
+          <p>Representing text as vectors and performing similarity search with FAISS.</p>
+        </div>
+        <span class="project-tag">AI / Database</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Large Language Models (LLMs)" 
+     data-description="
+       <p><strong>Qwen2.5:</strong> Qwen2.5 is a large language model developed by Alibaba Cloud.</p>
+       <p><strong>Features:</strong></p>
+       <ul>
+         <li>Next-generation transformer-based architecture</li>
+         <li>Supports long context up to 128K tokens</li>
+         <li>Excellent optimization for Vietnamese and multilingual tasks</li>
+         <li>7B parameter version balancing performance and quality</li>
+         <li>Trained on multilingual corpora including Vietnamese</li>
+         <li>Outperforms Llama3 on Vietnamese language tasks</li>
+       </ul>
+       
+       <p><strong>Ollama:</strong> Ollama is a framework for running LLMs locally.</p>
+       <p><strong>Features:</strong></p>
+       <ul>
+         <li>Simple and easy-to-use API</li>
+         <li>Supports a wide range of models</li>
+         <li>Optimized performance for local machines</li>
+         <li>No internet required after model download</li>
+       </ul>
+       
+       <p><strong>How it works:</strong></p>
+       <ol>
+         <li>User downloads and installs the LLM (e.g. Qwen2.5) via Ollama</li>
+         <li>Ollama provides an API to interact with the model</li>
+         <li>User sends a prompt to the API</li>
+         <li>LLM processes and returns a response directly on the local machine</li>
+       </ol>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>Deploying offline chatbots and virtual assistants</li>
+         <li>Building AI apps that don't rely on internet connectivity</li>
+         <li>Integrating LLMs into enterprise systems with internal data</li>
+         <li>Researching and experimenting with large language models on personal machines</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Large Language Models (LLMs) <span class="arrow">↗</span></h3>
+          <p>Large language models like Qwen2.5 and the Ollama framework.</p>
+        </div>
+        <span class="project-tag">AI / NLP</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="LangChain Framework" 
+     data-description="
+       <p><strong>Concept:</strong> LangChain is a powerful Python framework for building LLM-powered applications. It connects components such as documents, embeddings, vector databases, and language models into cohesive pipelines.</p>
+       
+       <p><strong>Core components:</strong></p>
+       <ul>
+         <li><strong>Document Loaders:</strong> Load and parse various document formats (PDF, DOCX, HTML, etc.)</li>
+         <li><strong>Text Splitters:</strong> Break text into smaller chunks for easier processing</li>
+         <li><strong>Embeddings:</strong> Convert text into numerical vectors</li>
+         <li><strong>Vector Stores:</strong> Store and search vectors in a vector database</li>
+         <li><strong>Retrievers:</strong> Fetch relevant information from the vector store</li>
+         <li><strong>Chains:</strong> Connect components into a processing pipeline</li>
+       </ul>
+       
+       <p><strong>How it works:</strong></p>
+       <ol>
+         <li>Load data using Document Loaders</li>
+         <li>Split data using Text Splitters</li>
+         <li>Generate embeddings from text</li>
+         <li>Store embeddings in a Vector Store</li>
+         <li>Use Retrievers to find relevant information for a given query</li>
+         <li>Combine with an LLM via Chains to generate a complete answer</li>
+       </ol>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Enables fast and flexible AI application development</li>
+         <li>Easy integration with multiple LLMs</li>
+         <li>Supports many vector database backends (FAISS, Pinecone, Weaviate, etc.)</li>
+         <li>Scalable for many use cases: chatbots, Q&amp;A, data analysis</li>
+       </ul>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>Building intelligent chatbots powered by internal data</li>
+         <li>Academic or legal Q&amp;A systems</li>
+         <li>Semantic search and analysis over large datasets</li>
+         <li>Integrating LLMs into enterprise applications</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>LangChain Framework <span class="arrow">↗</span></h3>
+          <p>A Python framework for building LLM-powered applications.</p>
+        </div>
+        <span class="project-tag">Python / AI</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="System Architecture Overview" 
+     data-description="
+       <p><strong>Concept:</strong> The system follows a multi-layer architecture that ensures clear separation of concerns, making it easy to scale and maintain.</p>
+       
+       <p><strong>Presentation Layer (Streamlit):</strong></p>
+       <ul>
+         <li>File Upload Interface: Allows users to upload documents (PDF, DOCX, etc.)</li>
+         <li>Question Input Interface: UI for entering questions directly</li>
+         <li>Answer Display: Shows the LLM-generated response</li>
+       </ul>
+       
+       <p><strong>Application Layer (LangChain):</strong></p>
+       <ul>
+         <li>Document Processing Pipeline: Processes and analyzes input documents</li>
+         <li>RAG Chain Management: Manages the RAG chain for retrieval and generation</li>
+         <li>Prompt Engineering: Designs optimal prompts for the LLM</li>
+       </ul>
+       
+       <p><strong>Data Layer:</strong></p>
+       <ul>
+         <li>FAISS Vector Store: Stores and searches vector embeddings</li>
+         <li>Multilingual MPNet Embeddings (768-dimensional): Multilingual text representation</li>
+         <li>PDF Document Storage: Repository for original documents</li>
+       </ul>
+       
+       <p><strong>Model Layer (Ollama):</strong></p>
+       <ul>
+         <li>Qwen2.5:7B Model: Large language model optimized for Vietnamese and multilingual use</li>
+         <li>LLM Inference Engine: Engine for generating answers</li>
+       </ul>
+       
+       <p><strong>How it works:</strong></p>
+       <ol>
+         <li>User uploads a document and enters a question via the Streamlit interface</li>
+         <li>LangChain processes the document, creates embeddings, and manages the RAG chain</li>
+         <li>FAISS Vector Store retrieves the most relevant text chunks</li>
+         <li>Qwen2.5 via Ollama generates an answer based on the retrieved data</li>
+         <li>The result is displayed back to the user on the interface</li>
+       </ol>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Clear layered architecture, easy to scale</li>
+         <li>Integrates modern technologies: Streamlit, LangChain, FAISS, Ollama</li>
+         <li>Multilingual support, especially optimized for Vietnamese</li>
+         <li>High performance with vector search and LLM inference</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>System Architecture Overview <span class="arrow">↗</span></h3>
+          <p>Multi-layer architecture combining Streamlit, LangChain, FAISS, and Ollama.</p>
+        </div>
+        <span class="project-tag">System Architecture</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Data Flow" 
+     data-description="
+       <p><strong>Document Processing Flow:</strong> The flow from when a user uploads a document to when it is stored in the vector database.</p>
+       <ol>
+         <li><strong>Upload:</strong> User uploads a PDF file</li>
+         <li><strong>Loading:</strong> PDFPlumberLoader reads the PDF content</li>
+         <li><strong>Splitting:</strong> RecursiveCharacterTextSplitter divides the text into smaller chunks</li>
+         <li><strong>Embedding:</strong> Multilingual MPNet (768-dim) converts chunks into vectors</li>
+         <li><strong>Indexing:</strong> FAISS stores vectors into the index</li>
+       </ol>
+       
+       <p><strong>Query Processing Flow:</strong> The flow from user question input to displaying the answer.</p>
+       <ol>
+         <li><strong>Query Input:</strong> User enters a question</li>
+         <li><strong>Query Embedding:</strong> Question is converted into a vector</li>
+         <li><strong>Similarity Search:</strong> FAISS retrieves the top-k most relevant chunks</li>
+         <li><strong>Context Building:</strong> Relevant chunks are combined into a context</li>
+         <li><strong>Prompt Construction:</strong> A prompt is built from the context and question</li>
+         <li><strong>LLM Inference:</strong> Qwen2.5:7B generates the answer</li>
+         <li><strong>Response Display:</strong> Result is shown to the user</li>
+       </ol>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Clear, easy-to-follow data flow</li>
+         <li>Tight integration between document processing and query handling</li>
+         <li>Ensures answers are grounded in accurate context from source data</li>
+         <li>Optimized performance with FAISS and multilingual embeddings</li>
+       </ul>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>PDF-based Q&amp;A systems</li>
+         <li>Internal enterprise chatbots</li>
+         <li>Semantic search across large datasets</li>
+         <li>Learning and research assistants</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Data Flow <span class="arrow">↗</span></h3>
+          <p>Document and query processing flow in the RAG system.</p>
+        </div>
+        <span class="project-tag">System Flow</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Component Details" 
+     data-description="
+       <p><strong>Document Loader:</strong> Uses <code>PDFPlumberLoader</code> to load and extract content from PDFs.</p>
+       <pre><code>from langchain_community.document_loaders import PDFPlumberLoader
+
+# Load PDF document
+loader = PDFPlumberLoader('document.pdf')
+docs = loader.load()
+</code></pre>
+       <p><strong>PDFPlumberLoader features:</strong></p>
+       <ul>
+         <li>Accurate text extraction, including tables</li>
+         <li>Preserves layout information</li>
+         <li>Handles complex PDFs</li>
+       </ul>
+       
+       <p><strong>Text Splitter:</strong> Uses <code>RecursiveCharacterTextSplitter</code> to divide text into smaller chunks.</p>
+       <pre><code>from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,  # Length of each chunk
+    chunk_overlap=100 # Overlap between chunks
+)
+documents = text_splitter.split_documents(docs)
+</code></pre>
+       <p><strong>Key parameters:</strong></p>
+       <ul>
+         <li><code>chunk_size=1000</code>: Each chunk is up to 1000 characters</li>
+         <li><code>chunk_overlap=100</code>: 100 characters overlap between consecutive chunks</li>
+         <li>Overlap ensures context is not lost at chunk boundaries</li>
+       </ul>
+       
+       <p><strong>Embedding Model:</strong> Uses <code>HuggingFaceEmbeddings</code> with the <em>paraphrase-multilingual-mpnet-base-v2</em> model.</p>
+       <pre><code>from langchain_community.embeddings import HuggingFaceEmbeddings
+
+# Using multilingual MPNet for Vietnamese support
+embedder = HuggingFaceEmbeddings(
+    model_name='sentence-transformers/paraphrase-multilingual-mpnet-base-v2',
+    model_kwargs={'device': 'cpu'},
+    encode_kwargs={'normalize_embeddings': True}
+)
+</code></pre>
+       <p><strong>Features:</strong></p>
+       <ul>
+         <li>768-dimensional embeddings (high quality)</li>
+         <li>Supports 50+ languages including Vietnamese</li>
+         <li>MPNet architecture — state-of-the-art for multilingual tasks</li>
+         <li>Excellent quality for Vietnamese semantic search</li>
+         <li>Trained on large Vietnamese corpora</li>
+       </ul>
+       
+       <p><strong>Vector Store:</strong> Uses FAISS for storing and retrieving vectors.</p>
+       <pre><code>from langchain_community.vectorstores import FAISS
+
+# Create vector store from documents
+vector = FAISS.from_documents(documents, embedder)
+
+# Create retriever
+retriever = vector.as_retriever(
+    search_type='similarity',
+    search_kwargs={'k': 3} # Retrieve top 3 results
+)
+</code></pre>
+       
+       <p><strong>LLM Integration:</strong> Uses Ollama to run the Qwen2.5:7B model.</p>
+       <pre><code>from langchain_community.llms import Ollama
+
+# Using Qwen2.5:7B for best Vietnamese support
+llm = Ollama(model='qwen2.5:7b')
+</code></pre>
+       
+       <p><strong>Overall advantages:</strong></p>
+       <ul>
+         <li>Complete pipeline from Document Loader → Text Splitter → Embedding → Vector Store → LLM</li>
+         <li>Multilingual support, optimized for Vietnamese</li>
+         <li>FAISS ensures fast and efficient search</li>
+         <li>Ollama allows running the LLM directly on a local machine</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Component Details <span class="arrow">↗</span></h3>
+          <p>Document processing pipeline and LLM integration in the RAG system.</p>
+        </div>
+        <span class="project-tag">System Components</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Prompt Engineering" 
+     data-description="
+       <p><strong>Concept:</strong> Prompt Engineering is the process of designing prompts to optimize LLM response quality, ensuring the model correctly understands context and produces appropriate replies.</p>
+       
+       <p><strong>Example Prompt Template with Language Detection:</strong></p>
+       <pre><code># Auto-detect language and respond accordingly
+vietnamese_chars = 'aaaeeeiooouuuuyyyyd'
+is_vietnamese = any(char in user_input.lower() for char in vietnamese_chars)
+
+if is_vietnamese:
+    prompt_text = '''Su dung ngu canh sau day de tra loi cau hoi.
+    Neu ban khong biet, chi can noi la ban khong biet.
+    Tra loi ngan gon (3-4 cau) BAT BUOC bang tieng Viet.
+
+    Ngu canh: {context}
+
+    Cau hoi: {user_input}
+
+    Tra loi: '''
+else:
+    prompt_text = '''Use the following context to answer the question.
+    If you don't know the answer, just say you don't know.
+    Keep answer concise (3-4 sentences).
+
+    Context: {context}
+
+    Question: {user_input}
+
+    Answer:'''
+</code></pre>
+       
+       <p><strong>Prompt components:</strong></p>
+       <ul>
+         <li><strong>Instruction:</strong> Guides the model on how to respond (concise, correct language)</li>
+         <li><strong>Context:</strong> Relevant information retrieved from documents</li>
+         <li><strong>Question:</strong> The user's query</li>
+         <li><strong>Constraint:</strong> Length limits and format requirements (e.g. 3-4 sentences, in Vietnamese)</li>
+       </ul>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Helps the model produce accurate and consistent responses</li>
+         <li>Reduces off-topic or out-of-context answers</li>
+         <li>Automatically detects language for appropriate responses</li>
+         <li>Optimizes user experience with concise, precise answers</li>
+       </ul>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>Multilingual chatbots</li>
+         <li>Academic or legal Q&amp;A systems</li>
+         <li>Enterprise virtual assistants</li>
+         <li>AI applications requiring short, accurate responses</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Prompt Engineering <span class="arrow">↗</span></h3>
+          <p>Designing prompts to optimize LLM response quality.</p>
+        </div>
+        <span class="project-tag">AI / NLP</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Technologies Used" 
+     data-description="
+       <p><strong>Frontend:</strong></p>
+       <ul>
+         <li>Streamlit: Web application framework</li>
+         <li>HTML/CSS: Custom styling</li>
+       </ul>
+       
+       <p><strong>Backend &amp; AI:</strong></p>
+       <ul>
+         <li>LangChain 0.3.16: Framework for LLM applications</li>
+         <li>LangChain Community 0.3.16: Community extensions</li>
+         <li>FAISS 1.9.0: Vector similarity search</li>
+         <li>HuggingFace Transformers: Multilingual MPNet embedding model (768-dim)</li>
+         <li>Ollama: Local LLM runtime</li>
+       </ul>
+       
+       <p><strong>Document Processing:</strong></p>
+       <ul>
+         <li>PDFPlumber: PDF text extraction</li>
+         <li>PyPDF: Alternative PDF processing</li>
+       </ul>
+       
+       <p><strong>Python Libraries:</strong></p>
+       <ul>
+         <li>NumPy: Numerical computing</li>
+         <li>Pandas: Data manipulation</li>
+         <li>Torch (PyTorch): Deep learning backend</li>
+       </ul>
+       
+       <p><strong>Overall advantages:</strong></p>
+       <ul>
+         <li>Full stack coverage from frontend to backend and AI</li>
+         <li>Multilingual support, optimized for Vietnamese</li>
+         <li>Fast and efficient vector search with FAISS</li>
+         <li>Local LLM inference with Ollama</li>
+         <li>Robust document processing pipeline with PDFPlumber and PyPDF</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Technologies Used <span class="arrow">↗</span></h3>
+          <p>Full tech stack covering frontend, backend, AI, and document processing.</p>
+        </div>
+        <span class="project-tag">Tech Stack</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Environment Setup" 
+     data-description="
+       <p><strong>System Requirements:</strong></p>
+       <ul>
+         <li>Python 3.8+</li>
+         <li>Ollama runtime</li>
+         <li>pip package manager</li>
+       </ul>
+       
+       <p><strong>Installation Steps:</strong></p>
+       <ol>
+         <li><strong>Step 1: Clone or download the project</strong></li>
+         <pre><code>git clone [repository-url]
+cd Project-Deepseek-Rag-Agent
+</code></pre>
+         
+         <li><strong>Step 2: Create a virtual environment</strong></li>
+         <pre><code>python -m venv venv
+source venv/bin/activate   # Linux/Mac
+# or
+venv\Scripts\activate      # Windows
+</code></pre>
+         
+         <li><strong>Step 3: Install dependencies</strong></li>
+         <pre><code>pip install -r requirements.txt
+</code></pre>
+         
+         <li><strong>Step 4: Install Ollama</strong></li>
+         <pre><code># Download from https://ollama.ai
+# Then pull the Qwen2.5:7b model
+ollama pull qwen2.5:7b
+</code></pre>
+         
+         <li><strong>Step 5: Run the application</strong></li>
+         <pre><code>streamlit run app.py
+</code></pre>
+       </ol>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Clear installation steps, easy to follow on Linux, Mac, and Windows</li>
+         <li>Virtual environment keeps dependencies isolated</li>
+         <li>Ollama enables local LLM inference without cloud dependency</li>
+         <li>Streamlit provides a simple and intuitive web interface</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Environment Setup <span class="arrow">↗</span></h3>
+          <p>Step-by-step guide to setting up the RAG system with LLMs.</p>
+        </div>
+        <span class="project-tag">Setup Guide</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Folder Structure" 
+     data-description="
+       <p><strong>Concept:</strong> The project folder structure is organized clearly to make it easy to manage source code, data, and related documentation.</p>
+       
+       <p><strong>Structure:</strong></p>
+       <pre><code>Project-LLMs-Rag-Agent/
+|
++-- app.py                  # Main application file
++-- requirements.txt        # Python dependencies
++-- requirements_simplified.txt # Simplified dependencies
++-- README.md               # Project documentation
+|
++-- data/                   # Data directory
+|   +-- gutenberg.pdf       # Sample PDF
+|
++-- documentation/          # Project documentation
+|   +-- project_report.tex  # LaTeX report
+|   +-- README.md           # Documentation guide
+|
++-- venv/                   # Virtual environment
+</code></pre>
+       
+       <p><strong>Details:</strong></p>
+       <ul>
+         <li><code>app.py</code>: Main file for running the Streamlit application</li>
+         <li><code>requirements.txt</code>: Full list of dependencies</li>
+         <li><code>requirements_simplified.txt</code>: Simplified dependency list</li>
+         <li><code>README.md</code>: Project usage documentation</li>
+         <li><code>data/</code>: Directory for sample data (PDFs)</li>
+         <li><code>documentation/</code>: Contains LaTeX report and documentation guide</li>
+         <li><code>venv/</code>: Virtual environment for managing the Python environment</li>
+       </ul>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Clear separation between code, data, and documentation</li>
+         <li>Easy to extend and maintain</li>
+         <li>Supports isolated dependency management via venv</li>
+         <li>Comprehensive documentation for both users and developers</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Folder Structure <span class="arrow">↗</span></h3>
+          <p>Clear project organization for the RAG system with LLMs.</p>
+        </div>
+        <span class="project-tag">Project Structure</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Detailed Configuration" 
+     data-description="
+       <p><strong>Embedding Configuration:</strong> Configuring the embedding model using HuggingFace.</p>
+       <pre><code>embedder = HuggingFaceEmbeddings(
+    model_name='sentence-transformers/paraphrase-multilingual-mpnet-base-v2',
+    model_kwargs={'device': 'cpu'},  # Or 'cuda' if GPU is available
+    encode_kwargs={'normalize_embeddings': True}
+)
+</code></pre>
+       <p><strong>Features:</strong></p>
+       <ul>
+         <li>Model: paraphrase-multilingual-mpnet-base-v2</li>
+         <li>Multilingual support including Vietnamese</li>
+         <li>Embedding dimension: 768</li>
+         <li>Can run on CPU or GPU</li>
+       </ul>
+       
+       <p><strong>Retriever Configuration:</strong> Configuring the retriever from the FAISS vector store.</p>
+       <pre><code>retriever = vector.as_retriever(
+    search_type='similarity',  # Or 'mmr' for more diverse results
+    search_kwargs={
+        'k': 3,       # Number of chunks to return
+        'fetch_k': 20 # Fetch more then filter
+    }
+)
+</code></pre>
+       <p><strong>Features:</strong></p>
+       <ul>
+         <li>Search type: similarity or mmr</li>
+         <li>Returns top-k most relevant chunks</li>
+         <li>fetch_k improves accuracy by filtering from a larger candidate set</li>
+       </ul>
+       
+       <p><strong>LLM Configuration:</strong> Configuring the Qwen2.5:7B model via Ollama.</p>
+       <pre><code>llm = Ollama(
+    model='qwen2.5:7b',
+    temperature=0.7,   # Creativity level
+    top_p=0.9,         # Nucleus sampling
+    repeat_penalty=1.1 # Avoid repetition
+)
+</code></pre>
+       <p><strong>Features:</strong></p>
+       <ul>
+         <li>Model: Qwen2.5:7B optimized for Vietnamese</li>
+         <li>Temperature: controls response creativity</li>
+         <li>Top-p: nucleus sampling for probability-based word selection</li>
+         <li>Repeat penalty: reduces word repetition</li>
+       </ul>
+       
+       <p><strong>Overall advantages:</strong></p>
+       <ul>
+         <li>Detailed configuration for embedding, retriever, and LLM</li>
+         <li>Optimized for multilingual RAG systems</li>
+         <li>Ensures concise, accurate, low-error responses</li>
+         <li>Parameters are easy to fine-tune for specific use cases</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Detailed Configuration <span class="arrow">↗</span></h3>
+          <p>Embedding, retriever, and LLM configuration for the RAG system.</p>
+        </div>
+        <span class="project-tag">Configuration</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="UI/UX Design" 
+     data-description="
+       <p><strong>Color Palette:</strong> The system uses an accessibility-optimized color palette.</p>
+       <ul>
+         <li>Primary Color: #007BFF (Blue) — Buttons and highlights</li>
+         <li>Secondary Color: #FFC107 (Amber) — Upload buttons</li>
+         <li>Background: #F8F9FA (Light gray) — Main background</li>
+         <li>Sidebar: #2C2F33 (Dark gray) — Sidebar background</li>
+         <li>Text: #212529 (Dark gray) — Main text</li>
+         <li>Sidebar Text: #FFFFFF (White) — Sidebar text</li>
+       </ul>
+       
+       <p><strong>Layout Structure:</strong> The interface is divided into a Sidebar and Main Area.</p>
+       <p><strong>Sidebar (Left panel):</strong></p>
+       <ul>
+         <li>Instructions section: Usage guide for the system</li>
+         <li>Settings information: Displays configuration and options</li>
+         <li>Model configuration display: Information about the currently running model</li>
+       </ul>
+       
+       <p><strong>Main Area (Center):</strong></p>
+       <ul>
+         <li>Title and header: Application title</li>
+         <li>File uploader: Document upload functionality</li>
+         <li>Question input: Text input for user queries</li>
+         <li>Answer display: Shows the LLM-generated response</li>
+       </ul>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Accessibility-optimized color palette, easy on the eyes</li>
+         <li>Sidebar provides clear configuration information</li>
+         <li>Main Area focuses on the user experience with Q&amp;A</li>
+         <li>Simple, intuitive design that is easy to extend</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>UI/UX Design <span class="arrow">↗</span></h3>
+          <p>Interface design with an optimized color palette and intuitive layout.</p>
+        </div>
+        <span class="project-tag">UI/UX Design</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="User Flow" 
+     data-description="
+       <p><strong>Concept:</strong> User Flow describes the user journey when interacting with the system, from initial access to receiving an answer.</p>
+       
+       <p><strong>Steps:</strong></p>
+       <ol>
+         <li><strong>Landing:</strong> User sees the main interface with usage instructions</li>
+         <li><strong>Upload:</strong> Click the file uploader and select a PDF</li>
+         <li><strong>Processing:</strong> System processes the document and shows a progress indicator</li>
+         <li><strong>Query:</strong> User types a question into the text input</li>
+         <li><strong>Response:</strong> View the LLM-generated answer</li>
+         <li><strong>Iterate:</strong> User can continue asking more questions</li>
+       </ol>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Simple and intuitive usage flow</li>
+         <li>Users can easily track the processing progress</li>
+         <li>Supports multiple consecutive questions without re-uploading the document</li>
+         <li>Optimized user experience with fast responses</li>
+       </ul>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>PDF-based Q&amp;A chatbots</li>
+         <li>Learning and research assistants</li>
+         <li>Internal customer support systems</li>
+         <li>AI-powered text data analysis applications</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>User Flow <span class="arrow">↗</span></h3>
+          <p>User interaction flow from document upload to receiving an answer.</p>
+        </div>
+        <span class="project-tag">UX Flow</span>
+      </div>
+    </div>
+
+
+    <div class="project" 
+     data-title="Features" 
+     data-description="
+       <p><strong>File Upload:</strong> Upload PDF files into the system.</p>
+       <ul>
+         <li>PDF format support</li>
+         <li>Drag-and-drop interface</li>
+         <li>File size validation</li>
+         <li>Success/error notifications</li>
+       </ul>
+       
+       <p><strong>Question Answering:</strong> Document-based Q&amp;A functionality.</p>
+       <ul>
+         <li>Natural language input</li>
+         <li>Real-time processing</li>
+         <li>Loading spinner during inference</li>
+         <li>Clear answer display</li>
+       </ul>
+       
+       <p><strong>Error Handling:</strong> User-friendly error handling mechanism.</p>
+       <ul>
+         <li>Invalid file format warnings</li>
+         <li>Processing errors</li>
+         <li>Model connection errors</li>
+         <li>User-friendly error messages</li>
+       </ul>
+       
+       <p><strong>Advantages:</strong></p>
+       <ul>
+         <li>Ensures a smooth and intuitive user experience</li>
+         <li>Clear and easy-to-understand error messages</li>
+         <li>Handles a wide range of scenarios that may arise during use</li>
+         <li>Full integration from document upload to Q&amp;A and result display</li>
+       </ul>
+       
+       <p><strong>Applications:</strong></p>
+       <ul>
+         <li>PDF-based Q&amp;A systems</li>
+         <li>Internal enterprise chatbots</li>
+         <li>Learning and research assistants</li>
+         <li>AI-powered customer support applications</li>
+       </ul>
+       
+
+     ">
+      <div class="project-inner">
+        <div class="project-info">
+          <h3>Features <span class="arrow">↗</span></h3>
+          <p>Core features: file upload, question answering, and error handling.</p>
+        </div>
+        <span class="project-tag">System Features</span>
+      </div>
+    </div>
+
+    <p class="footer-note">© 2026 Ha Thai Son | No Copyright</p>
+
+
+</div>
+
+</body>
+
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <div id="modal-description"></div>
+    <!-- Bạn có thể thêm ảnh, link demo, tech stack chi tiết, ... ở đây -->
+    <!-- Ví dụ: -->
+    <!-- <img src="du-an-anh.jpg" alt="Project screenshot"> -->
+    <!-- <p><strong>Tech stack:</strong> C#, .NET WinForms, SQLite</p> -->
+    <!-- <a href="https://github.com/username/project" target="_blank">Xem source code →</a> -->
+  </div>
+</div>
+</html>
+
+
+<script>
+// Mở modal khi click project
+document.querySelectorAll('.project').forEach(project => {
+  project.addEventListener('click', function(e) {
+    // Ngăn click vào link con (nếu sau này bạn thêm link thật)
+    // e.preventDefault(); // chỉ dùng nếu bạn không muốn link mặc định chạy
+
+    const title = this.getAttribute('data-title');
+    const desc  = this.getAttribute('data-description');
+
+    document.getElementById('modal-title').innerHTML = title;
+    document.getElementById('modal-description').innerHTML = desc;
+
+    document.getElementById('projectModal').style.display = 'block';
+  });
+});
+
+// Đóng modal
+document.querySelector('.close-modal').addEventListener('click', function() {
+  document.getElementById('projectModal').style.display = 'none';
+});
+
+// Đóng khi click bên ngoài modal-content
+window.addEventListener('click', function(event) {
+  const modal = document.getElementById('projectModal');
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+// (Tùy chọn) Đóng bằng phím Esc
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('projectModal').style.display = 'none';
+  }
+});
+</script>
